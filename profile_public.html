@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Robotaxi Footprint | AV Tracker</title>
+<style>
+  :root{
+    --bg:#0f1216; --panel:#171b21; --panel2:#1e232b; --border:#2a3038;
+    --text:#e8eaed; --text-dim:#9aa4b2; --text-faint:#6b7684; --accent:#5b8cff; --accent2:#7fd4a3;
+    --live:#3fb56f; --testing:#e0a72f; --announced:#5b8cff; --paused:#d9853f;
+    --entity:#8a7cff; --exploratory:#c96b6b; --concluded:#6b7684; --danger:#c96b6b;
+    --muted:#9aa4b2;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);}
+  .main{max-width:1200px;margin:0 auto;padding:28px 32px 60px;}
+  #statusLine{font-size:12px;color:var(--muted);margin-bottom:6px;}
+  #statusLine.err{color:var(--danger);}
+  #localPick{font-size:12px;color:var(--accent);margin:0 0 18px;display:none;}
+  #localPick a{color:var(--accent);cursor:pointer;text-decoration:underline;}
+  .identity{display:flex;align-items:center;gap:14px;margin-bottom:20px;}
+  .avatar{width:52px;height:52px;border-radius:50%;background:rgba(91,140,255,.15);color:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;}
+  .name{font-size:19px;font-weight:600;margin:0;}
+  .subtitle{font-size:13px;color:var(--muted);margin:3px 0 0;}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:20px;}
+  .stat{background:var(--panel);border-radius:8px;padding:12px 14px;}
+  .stat .label{font-size:11.5px;color:var(--muted);margin:0 0 4px;}
+  .stat .value{font-size:15px;font-weight:600;margin:0;}
+  .businessmodel{font-size:13.5px;color:var(--muted);line-height:1.6;margin:0 0 22px;}
+  .continentbar{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;}
+  .chip{font-size:12px;padding:5px 13px;border-radius:999px;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;}
+  .chip.active{background:rgba(91,140,255,.15);border-color:var(--accent);color:var(--accent);}
+  .tabbar{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;}
+  .tab{font-size:12.5px;padding:7px 16px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text);cursor:pointer;}
+  .tab.active{background:var(--panel2);border-color:var(--accent);}
+  table{width:100%;border-collapse:collapse;font-size:12.5px;}
+  thead th{text-align:left;padding:8px 10px;color:var(--text-faint);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.03em;border-bottom:1px solid var(--border);white-space:nowrap;}
+  tbody td{padding:9px 10px;border-bottom:1px solid var(--border);vertical-align:top;color:var(--text);}
+  tbody tr:hover td{background:var(--panel2);}
+  .city-main{font-weight:600;}
+  .city-sub{color:var(--text-faint);font-size:11px;}
+  .badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600;}
+  .badge.Live{background:rgba(63,181,111,.15);color:var(--live);}
+  .badge.Testing{background:rgba(224,167,47,.15);color:var(--testing);}
+  .badge.Announced{background:rgba(91,140,255,.15);color:var(--announced);}
+  .badge.Paused{background:rgba(217,133,63,.15);color:var(--paused);}
+  .badge.Entity-only{background:rgba(138,124,255,.15);color:var(--entity);}
+  .badge.Exploratory{background:rgba(201,107,107,.15);color:var(--exploratory);}
+  .badge.Concluded{background:rgba(107,118,132,.15);color:var(--concluded);}
+  .dim{color:var(--text-faint);}
+  .empty-row{padding:18px 8px;color:var(--muted);font-size:12.5px;text-align:center;}
+  .note{font-size:11px;color:var(--muted);margin:10px 0 26px;}
+  .split{display:grid;grid-template-columns:1.3fr 1fr;gap:20px;border-top:1px solid var(--border);padding-top:20px;}
+  .panel-title{font-size:13px;font-weight:600;margin:0 0 12px;}
+  .news-item{display:flex;gap:10px;margin-bottom:14px;}
+  .news-date{font-size:11px;color:var(--muted);white-space:nowrap;padding-top:1px;}
+  .news-cat{display:inline-block;font-size:10px;color:var(--accent2);border:1px solid var(--border);border-radius:4px;padding:0 5px;margin-bottom:3px;}
+  .news-text{font-size:12.5px;color:var(--muted);margin:0;line-height:1.5;}
+  .news-src{font-size:10.5px;color:var(--muted);margin:2px 0 0;font-style:italic;}
+  .fund-card{background:var(--panel);border-radius:8px;padding:10px 12px;margin-bottom:8px;}
+  .fund-label{font-size:11.5px;color:var(--muted);margin:0;}
+  .fund-amount{font-size:15px;font-weight:600;margin:3px 0 0;}
+  .fund-date{font-size:10.5px;color:var(--muted);margin:2px 0 0;}
+</style>
+</head>
+<body>
+
+<div class="main">
+  <p id="statusLine">Loading…</p>
+  <p id="localPick">Opened as a local file, so the browser won't fetch it automatically — <a id="pickLink">click here to choose the _public.json file</a> instead.</p>
+  <input type="file" id="fileInput" accept=".json" style="display:none;">
+
+  <div id="content" style="display:none;">
+    <div class="identity">
+      <div class="avatar" id="avatar">?</div>
+      <div>
+        <p class="name" id="pName">—</p>
+        <p class="subtitle" id="pSubtitle">—</p>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><p class="label">HQ / founded</p><p class="value" id="statHQ">—</p></div>
+      <div class="stat"><p class="label">Live cities</p><p class="value" id="statLive">—</p></div>
+      <div class="stat"><p class="label">Testing cities</p><p class="value" id="statTest">—</p></div>
+      <div class="stat"><p class="label">Announced cities</p><p class="value" id="statAnnounced">—</p></div>
+    </div>
+
+    <p class="businessmodel" id="pBizModel"></p>
+
+    <div class="continentbar" id="continentbar"></div>
+    <div class="tabbar" id="tabbar"></div>
+
+    <div style="overflow-x:auto;">
+    <table>
+      <thead>
+        <tr>
+          <th>City</th>
+          <th>Category</th>
+          <th>Country</th>
+          <th>Operator</th>
+          <th>OEM</th>
+          <th>Vehicle</th>
+          <th>Tech Partner</th>
+          <th>Platform</th>
+          <th>Status</th>
+          <th>Start</th>
+          <th>Last Key Date</th>
+          <th>Project</th>
+          <th>Continent</th>
+        </tr>
+      </thead>
+      <tbody id="rowsBody"></tbody>
+    </table>
+    </div>
+
+    <div class="split">
+      <div>
+        <p class="panel-title">News timeline</p>
+        <div id="newsList"></div>
+      </div>
+      <div>
+        <p class="panel-title">Funding / commitments</p>
+        <div id="fundList"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const params = new URLSearchParams(location.search);
+const COMPANY_PARAM = params.get('company') || '';
+function slugify(name){ return (name || '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
+const JSON_FILE = COMPANY_PARAM ? slugify(COMPANY_PARAM) + '_public.json' : null;
+
+let DATA = null;
+let activeTab = "Live";
+let activeContinent = null;
+let ALL_CONTINENTS = ["Africa", "Asia", "Europe", "North America", "Oceania", "South America"];
+
+function esc(s){
+  return (s==null?'':String(s)).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+}
+function badgeClass(status){ return (status||'').replace(/\s+/g, '-'); }
+
+function setStatus(msg, isErr){
+  const el = document.getElementById('statusLine');
+  el.textContent = msg;
+  el.className = isErr ? 'err' : '';
+}
+
+async function loadData(){
+  if (!JSON_FILE){
+    setStatus('No company specified — add ?company=Name to the URL, or choose a file below.');
+    document.getElementById('localPick').style.display = 'block';
+    return;
+  }
+  if (location.protocol === 'file:'){
+    setStatus('Not loaded yet.');
+    document.getElementById('localPick').style.display = 'block';
+    return;
+  }
+  try{
+    const res = await fetch('./' + JSON_FILE, { cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    DATA = await res.json();
+    render();
+  }catch(err){
+    setStatus('Could not load ' + JSON_FILE + ' automatically.', true);
+    document.getElementById('localPick').style.display = 'block';
+  }
+}
+
+function loadFromFile(file){
+  const reader = new FileReader();
+  reader.onload = () => {
+    try{
+      DATA = JSON.parse(reader.result);
+      document.getElementById('localPick').style.display = 'none';
+      render();
+    }catch(err){
+      setStatus('That file could not be parsed as JSON. (' + err.message + ')', true);
+    }
+  };
+  reader.onerror = () => setStatus('Could not read the file.', true);
+  reader.readAsText(file);
+}
+
+document.getElementById('pickLink').addEventListener('click', () => document.getElementById('fileInput').click());
+document.getElementById('fileInput').addEventListener('change', (e) => {
+  if (e.target.files[0]) loadFromFile(e.target.files[0]);
+});
+
+function render(){
+  document.title = `${DATA.company} — Robotaxi Footprint | AV Tracker`;
+  document.getElementById('avatar').textContent = (DATA.company||'?')[0];
+  document.getElementById('pName').textContent = DATA.company;
+  document.getElementById('pSubtitle').textContent = `${DATA.type} · ${DATA.subtitle} · ${DATA.ticker}`;
+  document.getElementById('statHQ').textContent = `${(DATA.hq||'').split(',')[0]}, ${DATA.founded}`;
+  document.getElementById('pBizModel').textContent = DATA.business_model;
+  document.getElementById('statLive').textContent = DATA.rows.filter(r=>r.status==='Live').length;
+  document.getElementById('statTest').textContent = DATA.rows.filter(r=>r.status==='Testing').length;
+  document.getElementById('statAnnounced').textContent = DATA.rows.filter(r=>r.status==='Announced').length;
+
+  renderContinentChips();
+  renderTabs();
+  renderNews();
+  renderFunding();
+
+  document.getElementById('content').style.display = '';
+  document.getElementById('statusLine').style.display = 'none';
+}
+
+function renderContinentChips(){
+  const bar = document.getElementById('continentbar');
+  const present = [...new Set(DATA.rows.map(r => r.continent).filter(Boolean))];
+  const continents = ALL_CONTINENTS.filter(c => present.includes(c));
+  const totals = Object.fromEntries(continents.map(c => [c, DATA.rows.filter(r=>r.continent===c).length]));
+  const ordered = [...continents].sort((a,b)=>totals[b]-totals[a]);
+  const chips = [{ key: null, label: `All (${DATA.rows.length})` }].concat(ordered.map(c => ({ key: c, label: `${c} (${totals[c]})` })));
+  bar.innerHTML = chips.map(c => `<button type="button" class="chip${activeContinent===c.key?' active':''}" data-continent="${c.key ?? ''}">${c.label}</button>`).join('');
+  bar.querySelectorAll('.chip').forEach(btn => {
+    btn.addEventListener('click', () => { activeContinent = btn.dataset.continent || null; renderContinentChips(); renderTabs(); });
+  });
+}
+
+const STATUS_ORDER = ["Live","Testing","Announced","Paused","Entity only","Exploratory","Concluded"];
+
+function renderTabs(){
+  const bar = document.getElementById('tabbar');
+  const present = new Set(DATA.rows.map(r => r.status));
+  const extra = [...present].filter(s => !STATUS_ORDER.includes(s)).sort();
+  const statuses = STATUS_ORDER.filter(s => present.has(s)).concat(extra);
+  if (!statuses.includes(activeTab)) activeTab = statuses[0] || "Live";
+  const scoped = DATA.rows.filter(r => !activeContinent || r.continent === activeContinent);
+  bar.innerHTML = statuses.map(s => `<button type="button" class="tab${activeTab===s?' active':''}" data-tab="${s}">${s} (${scoped.filter(r=>r.status===s).length})</button>`).join('');
+  bar.querySelectorAll('.tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeTab = btn.dataset.tab;
+      bar.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      renderRows();
+    });
+  });
+  renderRows();
+}
+
+function renderRows(){
+  const body = document.getElementById('rowsBody');
+  const rows = DATA.rows.filter(r => r.status === activeTab && (!activeContinent || r.continent === activeContinent));
+  if (!rows.length){
+    body.innerHTML = `<tr><td colspan="13" class="empty-row">No ${activeContinent ? activeContinent + ' ' : ''}${activeTab.toLowerCase()} rows for ${DATA.company}.</td></tr>`;
+    return;
+  }
+  body.innerHTML = rows.map(r => `
+    <tr>
+      <td>
+        <div class="city-main">${esc(r.city) || '<span class="dim">—</span>'}</div>
+        ${r['route/area'] ? `<div class="city-sub">${esc(r['route/area'])}</div>` : ''}
+      </td>
+      <td>${esc(r.category)}</td>
+      <td>${esc(r.country)}</td>
+      <td>${esc(r.operator) || '<span class="dim">—</span>'}</td>
+      <td>${esc(r.oem) || '<span class="dim">—</span>'}</td>
+      <td>${esc(r.vehicle) || '<span class="dim">—</span>'}</td>
+      <td>${esc(r.tech_partner) || '<span class="dim">—</span>'}</td>
+      <td>${esc(r.platform) || '<span class="dim">—</span>'}</td>
+      <td><span class="badge ${badgeClass(r.status)}">${esc(r.status)}</span></td>
+      <td>${esc(r.start_year) || '<span class="dim">—</span>'}</td>
+      <td>${esc(r.last_key_date) || '<span class="dim">—</span>'}</td>
+      <td>${esc(r.project_name) || '<span class="dim">—</span>'}</td>
+      <td>${esc(r.continent)}</td>
+    </tr>
+  `).join('');
+}
+
+function renderNews(){
+  document.getElementById('newsList').innerHTML = (DATA.news||[]).map(n => `
+    <div class="news-item">
+      <span class="news-date">${n.published || ''}</span>
+      <div>
+        <span class="news-cat">${n.category}</span>
+        <p class="news-text">${n.text}</p>
+        <p class="news-src">Source: ${n.source||'—'}</p>
+      </div>
+    </div>`).join('') || '<p class="news-text">No news entries in this snapshot.</p>';
+}
+
+function renderFunding(){
+  document.getElementById('fundList').innerHTML = (DATA.funding||[]).map(f => `
+    <div class="fund-card">
+      <p class="news-date" style="margin:0 0 4px;">${f.date}</p>
+      <p class="news-text" style="margin:0;">${f.text}</p>
+    </div>`).join('') || '<p class="news-text">No funding highlights in this snapshot.</p>';
+}
+
+loadData();
+</script>
+
+</body>
+</html>

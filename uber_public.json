@@ -1,0 +1,194 @@
+{
+  "company": "Uber",
+  "type": "Operator",
+  "subtitle": "Ride-hailing platform",
+  "ticker": "NYSE: UBER",
+  "hq": "San Francisco, USA",
+  "founded": 2009,
+  "business_model": "Deploys autonomous vehicle technology from multiple partners (Waymo, Momenta, Wayve, WeRide, Pony.ai, Nuro/Lucid) rather than building its own self-driving stack.",
+  "generated": "2026-08-19",
+  "rows": [
+    {
+      "city": "Atlanta",
+      "route/area": "",
+      "category": "Robotaxi",
+      "country": "USA",
+      "operator": "Uber",
+      "oem": "Jaguar",
+      "vehicle": "Jaguar I-PACE",
+      "tech_partner": "Waymo",
+      "platform": "Uber app",
+      "status": "Live",
+      "start_year": "",
+      "last_key_date": "Ongoing (no specific date given)",
+      "project_name": "",
+      "continent": "North America"
+    },
+    {
+      "city": "Austin",
+      "route/area": "",
+      "category": "Robotaxi",
+      "country": "USA",
+      "operator": "Uber",
+      "oem": "Jaguar",
+      "vehicle": "Jaguar I-PACE",
+      "tech_partner": "Waymo",
+      "platform": "Uber app",
+      "status": "Live",
+      "start_year": "",
+      "last_key_date": "Ongoing (no specific date given)",
+      "project_name": "",
+      "continent": "North America"
+    },
+    {
+      "city": "Munich",
+      "route/area": "",
+      "category": "Robotaxi",
+      "country": "Germany",
+      "operator": "Uber",
+      "oem": "",
+      "vehicle": "",
+      "tech_partner": "Momenta",
+      "platform": "Uber app",
+      "status": "Announced",
+      "start_year": "2025",
+      "last_key_date": "Jul 29, 2026 (Momenta receives Germany-wide KBA Level 4 testing authorization)",
+      "project_name": "",
+      "continent": "Europe"
+    },
+    {
+      "city": "Munich",
+      "route/area": "",
+      "category": "Robotaxi",
+      "country": "Germany",
+      "operator": "Uber",
+      "oem": "",
+      "vehicle": "Not disclosed (NVIDIA DRIVE Hyperion platform)",
+      "tech_partner": "Autobrains / NVIDIA",
+      "platform": "Uber app",
+      "status": "Announced",
+      "start_year": "2026",
+      "last_key_date": "Jun 1, 2026 (announced at GTC Taipei)",
+      "project_name": "",
+      "continent": "Europe"
+    },
+    {
+      "city": "London",
+      "route/area": "",
+      "category": "Robotaxi",
+      "country": "UK",
+      "operator": "Uber",
+      "oem": "Ford",
+      "vehicle": "Ford Mustang Mach-E (primary test vehicle to date); commercial-launch vehicle not yet confirmed",
+      "tech_partner": "Wayve",
+      "platform": "Uber app",
+      "status": "Announced",
+      "start_year": "2026",
+      "last_key_date": "Mar 2026 (agreement signed)",
+      "project_name": "",
+      "continent": "Europe"
+    },
+    {
+      "city": "Zagreb",
+      "route/area": "",
+      "category": "Robotaxi",
+      "country": "Croatia",
+      "operator": "Verne / Uber",
+      "oem": "Arcfox",
+      "vehicle": "Arcfox Alpha T5 (BAIC)",
+      "tech_partner": "Pony.ai",
+      "platform": "Verne app / Uber app",
+      "status": "Live",
+      "start_year": "2026",
+      "last_key_date": "Apr 8, 2026 (commercial launch)",
+      "project_name": "",
+      "continent": "Europe"
+    },
+    {
+      "city": "Madrid",
+      "route/area": "",
+      "category": "Robotaxi",
+      "country": "Spain",
+      "operator": "Uber / AVOMO",
+      "oem": "Farizon",
+      "vehicle": "WeRide \"GXR\"",
+      "tech_partner": "WeRide",
+      "platform": "Uber app",
+      "status": "Testing",
+      "start_year": "2026",
+      "last_key_date": "Later in 2026 (no fixed date)",
+      "project_name": "",
+      "continent": "Europe"
+    },
+    {
+      "city": "San Francisco",
+      "route/area": "",
+      "category": "Robotaxi",
+      "country": "USA",
+      "operator": "Hertz / Oro Mobility",
+      "oem": "Lucid",
+      "vehicle": "Lucid Gravity SUV (6-passenger, all-electric) + Nuro Level 4 self-driving system, NVIDIA compute; ~100 vehicles in Nuro's current engineering/testing fleet",
+      "tech_partner": "Nuro",
+      "platform": "Uber app",
+      "status": "Testing",
+      "start_year": "2025",
+      "last_key_date": "Apr 30, 2026 (Hertz/Oro Mobility fleet-ops partnership announced); commercial launch targeted \"later in 2026,\" not yet confirmed",
+      "project_name": "",
+      "continent": "North America"
+    }
+  ],
+  "news": [
+    {
+      "category": "EXPANSION PLAN",
+      "text": "Uber has partnered with Pony.ai to deploy 2,000 robotaxis across Europe while also expanding its autonomous footprint in the Middle East.",
+      "published": "2026-08-14",
+      "source": "Uber investor.uber.com press release/PR Newswire"
+    },
+    {
+      "category": "EXPANSION PLAN",
+      "text": "Uber has teamed up with Hinomaru Kotsu to deploy Wayve-powered Nissan LEAF robotaxis in Tokyo — a fleet-ops partnership ahead of a late-2026 launch, not yet an active deployment.",
+      "published": "2026-08-13",
+      "source": "Uber investor.uber.com press release/Automotive World"
+    },
+    {
+      "category": "EXPANSION PLAN",
+      "text": "Uber committed roughly $10B over the coming years to scale robotaxis — split ~$7.5B toward fleet purchases and $2.5B+ into equity stakes in AV developers/manufacturers — targeting robotaxi service launches in at least 15 cities by end of 2026, scaling to 28 cities by 2028. Backed by record $2.8B quarterly free cash flow; Uber says it will stay a platform connecting multiple AV technologies rather than build its own self-driving stack. Uber is already a partner on file across several rows (Munich, London, Zagreb, Luxembourg, Madrid, Atlanta, Austin).",
+      "published": "2026-08-07",
+      "source": "gHacks/TechSpot"
+    },
+    {
+      "category": "REGULATORY/LICENSE",
+      "text": "Nuro secured a California DMV driverless testing permit in May 2026, followed shortly after by a CPUC Drivered Pilot Permit — meaningful regulatory progress toward Uber's Lucid/Nuro robotaxi program actually reaching commercial launch.",
+      "published": "2026-05-20",
+      "source": "AVFleetTech"
+    },
+    {
+      "category": "FLEET/TECH",
+      "text": "Hertz's new Oro Mobility affiliate will handle fleet operations and depots (charging, maintenance, repairs, cleaning) for Uber's Lucid/Nuro robotaxi program, announced 2026-04-30; Hertz shares jumped as much as 22% on the news — the best-supported figure across sources (one outlet gives 13%, but more outlets confirm 22%). Uber and Hertz are exploring expanding the partnership into new markets in 2027. Note: this autonomous fleet-ops deal is separate from an existing Oro/Uber agreement covering Oro's driver-led (human) fleet on Uber's platform, already active in Atlanta/LA/SF and expanding to Northern New Jersey.",
+      "published": "2026-04-30",
+      "source": "TechCrunch/Yahoo Finance/Proactive Investors/electric-vehicles.com"
+    },
+    {
+      "category": "FUNDING",
+      "text": "Uber expanded its Lucid investment by an additional $200M in April 2026, bringing its total Lucid investment to $500M and its equity stake to about 11.5% (a filing referenced 2026-04-21 valued the stake at $255M at that point; the dollar value has fluctuated since — e.g. $326.3M as of 2025-09-30, then down 40% to $194.8M within six weeks after a Lucid stock split). This expansion also raised the vehicle commitment from 20,000 to 35,000+ (10,000 Gravity SUVs + 25,000 on the forthcoming lower-cost Lucid Midsize platform); that vehicle count was formalized around May 2026, about a month after the Hertz/Oro Mobility announcement below.",
+      "published": "2026-04-14",
+      "source": "electric-vehicles.com/Lucid Group press release"
+    },
+    {
+      "category": "FUNDING",
+      "text": "Uber's original Lucid/Nuro deal: a $300M investment in Lucid plus an undisclosed multi-hundred-million-dollar investment in Nuro, announced 2025-07-17 and closed 2025-09-04. Original vehicle commitment was 20,000 Gravity SUVs over six years — the 35,000 figure came later, in 2026 (see next entry).",
+      "published": "2025-09-04",
+      "source": "Reuters/PRNewswire/Lucid IR/CNBC"
+    }
+  ],
+  "funding": [
+    {
+      "date": "2026-04",
+      "text": "$200M additional Lucid investment, bringing total to $500M (~11.5% stake); vehicle commitment expanded to 35,000+ (10,000 Gravity SUVs + 25,000 on lower-cost Midsize platform)"
+    },
+    {
+      "date": "2025-09",
+      "text": "$300M initial Lucid investment (announced 2025-07-17, closed 2025-09-04) + undisclosed multi-hundred-million-dollar Nuro investment; original commitment was 20,000 Gravity SUVs"
+    }
+  ]
+}

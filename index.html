@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AV Tracker — Company Profiles</title>
+<style>
+  :root{
+    --bg:#0f1216; --panel:#171b21; --panel2:#1e232b; --border:#2a3038;
+    --text:#e8eaed; --muted:#9aa4b2; --accent:#5b8cff; --accent2:#7fd4a3;
+    --c-blue:#5b8cff; --c-green:#7fd4a3; --c-amber:#e0a72f; --c-red:#c96b6b;
+    --c-purple:#a78bfa; --c-teal:#4fc3c9;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);}
+  .main{max-width:900px;margin:0 auto;padding:40px 32px 60px;}
+  h1{font-size:21px;font-weight:600;margin:0 0 8px;}
+  .desc{font-size:13.5px;color:var(--muted);line-height:1.6;margin:0 0 6px;max-width:620px;}
+  .updated{font-size:11.5px;color:var(--muted);margin:0 0 34px;}
+  .grid{display:flex;flex-wrap:wrap;gap:30px;}
+  .tile{width:128px;display:flex;flex-direction:column;align-items:center;gap:10px;text-decoration:none;color:inherit;}
+  .avatar{width:88px;height:88px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:700;transition:transform .12s ease;}
+  .tile:hover .avatar{transform:scale(1.05);}
+  .tile .name{font-size:14px;font-weight:600;margin:0;text-align:center;}
+  .tile .sub{font-size:11.5px;color:var(--muted);margin:0;text-align:center;line-height:1.4;}
+  .tile .count{font-size:11px;color:var(--muted);margin:2px 0 0;text-align:center;}
+  footer{margin-top:48px;border-top:1px solid var(--border);padding-top:16px;font-size:11px;color:var(--muted);line-height:1.7;}
+</style>
+</head>
+<body>
+
+<div class="main">
+  <h1>AV Tracker — Company Profiles</h1>
+  <p class="desc">Live footprint profiles for autonomous vehicle operators and technology developers. Each tile opens that company's profile — status breakdown by city, funding history, and news, sourced from the AV Tracker database.</p>
+  <p class="updated" id="updatedLine">Loading…</p>
+
+  <div class="grid" id="grid"></div>
+
+  <footer>
+    The list of companies below is maintained by hand — add an entry to the <code>COMPANIES</code> array in this
+    file's &lt;script&gt; block whenever a new profile is published (name, subtitle, avatar letter, color).<br>
+    The city count on each tile is <strong>not</strong> hand-typed — it's fetched live from that company's
+    <code>&lt;slug&gt;_public.json</code> and counted, so it can never drift out of sync with what's actually published.
+  </footer>
+</div>
+
+<script>
+// The only thing maintained by hand: which companies get a tile, and their
+// display details. Everything else (city count, "last updated") is computed
+// live from each company's exported <slug>_public.json — never hand-typed,
+// so it can't silently go stale the way the old static counts did.
+const COMPANIES = [
+  { name: 'Uber',  subtitle: 'Ride-hailing platform · multi-partner AV stack', avatar: 'U', color: 'blue' },
+  { name: 'Waymo', subtitle: 'In-house self-driving tech &amp; robotaxi operator', avatar: 'W', color: 'green' },
+];
+
+const COLORS = {
+  blue:   { bg: 'rgba(91,140,255,.15)',  fg: 'var(--c-blue)' },
+  green:  { bg: 'rgba(127,212,163,.15)', fg: 'var(--c-green)' },
+  amber:  { bg: 'rgba(224,167,47,.15)',  fg: 'var(--c-amber)' },
+  red:    { bg: 'rgba(201,107,107,.15)', fg: 'var(--c-red)' },
+  purple: { bg: 'rgba(167,139,250,.15)', fg: 'var(--c-purple)' },
+  teal:   { bg: 'rgba(79,195,201,.15)',  fg: 'var(--c-teal)' },
+};
+
+function slugify(name){ return (name || '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
+
+function render(){
+  const grid = document.getElementById('grid');
+  grid.innerHTML = COMPANIES.map(c => {
+    const color = COLORS[c.color] || COLORS.blue;
+    const slug = slugify(c.name);
+    return `
+    <a class="tile" href="profile_public.html?company=${encodeURIComponent(c.name)}">
+      <div class="avatar" style="background:${color.bg};color:${color.fg};">${c.avatar}</div>
+      <p class="name">${c.name}</p>
+      <p class="sub">${c.subtitle}</p>
+      <p class="count" id="count-${slug}">Loading…</p>
+    </a>`;
+  }).join('');
+
+  let latestGenerated = null;
+  Promise.all(COMPANIES.map(c => {
+    const slug = slugify(c.name);
+    return fetch('./' + slug + '_public.json', { cache: 'no-store' })
+      .then(res => { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
+      .then(data => {
+        const el = document.getElementById('count-' + slug);
+        const n = (data.rows || []).length;
+        if (el) el.textContent = n + (n === 1 ? ' city' : ' cities');
+        if (data.generated && (!latestGenerated || data.generated > latestGenerated)) latestGenerated = data.generated;
+      })
+      .catch(() => {
+        const el = document.getElementById('count-' + slug);
+        if (el) el.textContent = 'not published yet';
+      });
+  })).then(() => {
+    document.getElementById('updatedLine').textContent = latestGenerated
+      ? 'Last updated: ' + latestGenerated
+      : 'No published profiles found yet.';
+  });
+}
+
+render();
+</script>
+
+</body>
+</html>
